@@ -1,0 +1,87 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.13.0",
+  "resource_changes": [
+    {
+      "address": "aws_instance.web", "mode": "managed", "type": "aws_instance", "name": "web",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": { "ami": "ami-00000000000000000", "instance_type": "t3.micro" },
+        "after_unknown": { "id": true, "private_ip": true }
+      }
+    },
+    {
+      "address": "aws_cloudwatch_log_group.app", "mode": "managed", "type": "aws_cloudwatch_log_group", "name": "app",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": { "name": "/ecs/app", "retention_in_days": 7 },
+        "after_unknown": { "id": true, "arn": true }
+      }
+    },
+    {
+      "address": "aws_security_group.web", "mode": "managed", "type": "aws_security_group", "name": "web",
+      "change": {
+        "actions": ["update"],
+        "before": { "name": "web", "ingress": [{ "from_port": 443, "to_port": 443, "cidr_blocks": ["0.0.0.0/0"] }] },
+        "after": { "name": "web", "ingress": [{ "from_port": 22, "to_port": 22, "cidr_blocks": ["0.0.0.0/0"] }] },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "module.iam.aws_iam_role_policy.app", "mode": "managed", "type": "aws_iam_role_policy", "name": "app",
+      "change": {
+        "actions": ["update"],
+        "before": { "name": "app", "policy": "{\"Action\":\"s3:GetObject\"}" },
+        "after": { "name": "app", "policy": "{\"Action\":\"s3:*\"}" },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_db_instance.main", "mode": "managed", "type": "aws_db_instance", "name": "main",
+      "change": {
+        "actions": ["delete", "create"],
+        "before": { "identifier": "main", "storage_encrypted": false, "password": "FAKE-must-never-appear" },
+        "after": { "identifier": "main", "storage_encrypted": true, "password": "FAKE-must-never-appear" },
+        "after_unknown": { "id": true, "endpoint": true }
+      }
+    },
+    {
+      "address": "aws_lb_target_group.app", "mode": "managed", "type": "aws_lb_target_group", "name": "app",
+      "change": {
+        "actions": ["create", "delete"],
+        "before": { "name": "app", "port": 3000 },
+        "after": { "name": "app-v2", "port": 8080 },
+        "after_unknown": { "id": true, "arn": true }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.old_logs", "mode": "managed", "type": "aws_s3_bucket", "name": "old_logs",
+      "change": {
+        "actions": ["delete"],
+        "before": { "bucket": "example-old-logs" },
+        "after": null,
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "aws_vpc.main", "mode": "managed", "type": "aws_vpc", "name": "main",
+      "change": {
+        "actions": ["no-op"],
+        "before": { "cidr_block": "10.0.0.0/16" },
+        "after": { "cidr_block": "10.0.0.0/16" },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "data.aws_ami.ubuntu", "mode": "data", "type": "aws_ami", "name": "ubuntu",
+      "change": {
+        "actions": ["read"],
+        "before": null,
+        "after": { "most_recent": true },
+        "after_unknown": { "id": true }
+      }
+    }
+  ]
+}
