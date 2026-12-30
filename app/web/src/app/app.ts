@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -9,6 +10,7 @@ export class App {
   protected readonly planText = signal('');
   protected readonly error = signal('');
   protected readonly message = signal('');
+  private http = inject(HttpClient);
 
   protected onInput(event: Event): void {
     this.planText.set((event.target as HTMLTextAreaElement).value)
@@ -33,6 +35,9 @@ export class App {
       return;
     }
 
-    this.message.set(`Plan read: ${plan.resource_changes?.length ?? 0} reources found`);
+    this.http.post<{ counts: Record<string, number> }>('/api/summary', plan).subscribe( {
+      next: (res) => this.message.set(`${res.counts['create']} to create, ${res.counts['update']} to update,  ${res.counts['delete']} to delete,  ${res.counts['replace']} to replace.`),
+      error: (err) => {this.error.set(err.error?.error ?? "Something went wrong.")}
+    })
   }
 }
