@@ -1,1 +1,22 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #181818);
+  --surface: light-dark(#ffffff, #222222);
+  --text: light-dark(#1c1c1c, #ececec);
+  --muted: light-dark(#5a5a5a, #ababab);
+  --border: light-dark(#8a8a8a, #707070);
+  --accent: light-dark(#1c1c1c, #ececec);
+  --on-accent: light-dark(#ffffff, #181818);
+  --error: light-dark(#b00020, #ff9a9a);
+  --error-bg: light-dark(#fbeaea, #3a1f1f);
+  --success: light-dark(#1c1c1c, #ececec);
+  --success-bg: light-dark(#efefef, #2c2c2c);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
